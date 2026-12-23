@@ -7,11 +7,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101116;color:#f5f2f3;font-family:Arial,sans-serif}
 .screen{display:none;min-height:100vh;padding:48px 7vw}.screen.active{display:flex}
-#home{align-items:center;background:radial-gradient(ellipse at 80% 45%,#542432 0,transparent 42%),#101116}
-.inner{max-width:1000px;width:100%;margin:auto}.eyebrow{font-size:12px;letter-spacing:5px;color:#c39aa5}
-h1{font-size:clamp(42px,8vw,82px);letter-spacing:3px;margin:18px 0}h1 span{color:#bd526b}
-p{color:#b9b4bb;line-height:1.6}button{border:0;background:#a43e58;color:white;padding:15px 32px;font-size:14px;letter-spacing:1px;cursor:pointer}button:hover{background:#c4516d}
-.placeholder{height:190px;margin-top:45px;border:1px solid #55313c;background:linear-gradient(120deg,#241d25,#41232e);display:grid;place-items:center;color:#b9a6ad;letter-spacing:3px;text-align:center;padding:20px}
+#home{align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(10,9,14,.05) 0%,rgba(10,9,14,.1) 38%,rgba(10,9,14,.88) 65%,#100e14 100%),url('assets/reito-menu-background.jpg') center center/cover no-repeat}
+#home .inner{max-width:560px;margin-left:auto;margin-right:2vw;padding:30px 34px;background:linear-gradient(135deg,rgba(14,12,18,.72),rgba(14,12,18,.3));border-left:1px solid rgba(198,86,111,.55);backdrop-filter:blur(2px)}
+.inner{max-width:1000px;width:100%;margin:auto}.eyebrow{font-size:12px;letter-spacing:5px;color:#d4a0ad}
+h1{font-size:clamp(42px,6vw,76px);letter-spacing:3px;margin:18px 0}h1 span{color:#d15a76}
+p{color:#c7bdc2;line-height:1.6}button{border:0;background:#a43e58;color:white;padding:15px 32px;font-size:14px;letter-spacing:1px;cursor:pointer}button:hover{background:#c4516d}
 #maps{display:none;flex-direction:column;align-items:center}#maps.active{display:flex}.heading{text-align:center;margin:15px 0 40px}.heading h2{font-size:36px;letter-spacing:3px}
 .cards{width:100%;max-width:1050px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{min-height:300px;padding:24px;display:flex;flex-direction:column;justify-content:end;position:relative;border:1px solid #55434b;cursor:pointer;background:linear-gradient(150deg,#633342,#24212a 75%);transition:.2s}
@@ -22,14 +22,13 @@ p{color:#b9b4bb;line-height:1.6}button{border:0;background:#a43e58;color:white;p
 #chapter{align-items:center;justify-content:center;text-align:center}
 #toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#33242b;border:1px solid #a43e58;padding:15px 22px;transition:.2s;text-align:center;width:max-content;max-width:90%;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:700px){.cards{grid-template-columns:1fr}.card{min-height:190px}.screen{padding:35px 6vw}}
+@media(max-width:700px){#home{background-position:34% center;background-image:linear-gradient(0deg,rgba(10,9,14,.94),rgba(10,9,14,.38)),url('assets/reito-menu-background.jpg')}#home .inner{margin:auto 0 4vh;padding:24px 20px}.cards{grid-template-columns:1fr}.card{min-height:190px}.screen{padding:35px 6vw}}
 </style>
 </head>
 <body>
 <section id="home" class="screen active"><div class="inner">
 <div class="eyebrow">AN ORIGINAL STORY GAME</div><h1>REITO <span>KUROGANE</span></h1>
 <p>Every choice leads somewhere.</p><button onclick="show('maps')">NEW GAME</button>
-<div class="placeholder">REITO'S ARTWORK WILL BE ADDED HERE</div>
 </div></section>
 <section id="maps" class="screen"><div class="inner">
 <div class="heading"><div class="eyebrow">CHOOSE YOUR PATH</div><h2>SELECT A MAP</h2><p>Your choices shape Reito's journey.</p></div>
