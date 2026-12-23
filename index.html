@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reito Kurogane</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#f5f2f3;font-family:Arial,sans-serif}
+.screen{display:none;min-height:100vh;padding:48px 7vw}.screen.active{display:flex}
+#home{align-items:center;background:radial-gradient(ellipse at 80% 45%,#542432 0,transparent 42%),#101116}
+.inner{max-width:1000px;width:100%;margin:auto}.eyebrow{font-size:12px;letter-spacing:5px;color:#c39aa5}
+h1{font-size:clamp(42px,8vw,82px);letter-spacing:3px;margin:18px 0}h1 span{color:#bd526b}
+p{color:#b9b4bb;line-height:1.6}button{border:0;background:#a43e58;color:white;padding:15px 32px;font-size:14px;letter-spacing:1px;cursor:pointer}button:hover{background:#c4516d}
+.placeholder{height:190px;margin-top:45px;border:1px solid #55313c;background:linear-gradient(120deg,#241d25,#41232e);display:grid;place-items:center;color:#b9a6ad;letter-spacing:3px;text-align:center;padding:20px}
+#maps{display:none;flex-direction:column;align-items:center}#maps.active{display:flex}.heading{text-align:center;margin:15px 0 40px}.heading h2{font-size:36px;letter-spacing:3px}
+.cards{width:100%;max-width:1050px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{min-height:300px;padding:24px;display:flex;flex-direction:column;justify-content:end;position:relative;border:1px solid #55434b;cursor:pointer;background:linear-gradient(150deg,#633342,#24212a 75%);transition:.2s}
+.card:nth-child(2){background:linear-gradient(150deg,#34495a,#22242d 75%)}.card:nth-child(3){background:linear-gradient(150deg,#62543b,#24212a 75%)}
+.card:not(.locked):hover{transform:translateY(-5px);border-color:#d15a76}.card.locked{opacity:.55;filter:grayscale(.7)}
+.num{font-size:12px;letter-spacing:3px;color:#e0aebb}.card h3{font-size:25px;margin:12px 0 0}.card p{font-size:13px;margin-bottom:0}.lock{position:absolute;right:20px;top:18px;font-size:24px}
+.back{margin-top:32px;background:#39363e}
+#chapter{align-items:center;justify-content:center;text-align:center}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#33242b;border:1px solid #a43e58;padding:15px 22px;transition:.2s;text-align:center;width:max-content;max-width:90%;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.card{min-height:190px}.screen{padding:35px 6vw}}
+</style>
+</head>
+<body>
+<section id="home" class="screen active"><div class="inner">
+<div class="eyebrow">AN ORIGINAL STORY GAME</div><h1>REITO <span>KUROGANE</span></h1>
+<p>Every choice leads somewhere.</p><button onclick="show('maps')">NEW GAME</button>
+<div class="placeholder">REITO'S ARTWORK WILL BE ADDED HERE</div>
+</div></section>
+<section id="maps" class="screen"><div class="inner">
+<div class="heading"><div class="eyebrow">CHOOSE YOUR PATH</div><h2>SELECT A MAP</h2><p>Your choices shape Reito's journey.</p></div>
+<div class="cards">
+<div class="card" onclick="openMap(1)"><div class="num">MAP 01</div><h3>The Beginning</h3><p>Available now</p></div>
+<div class="card locked" onclick="locked()"><div class="lock">🔒</div><div class="num">MAP 02</div><h3>The Next Chapter</h3><p>Complete Map 1 to unlock</p></div>
+<div class="card locked" onclick="locked()"><div class="lock">🔒</div><div class="num">MAP 03</div><h3>The Final Path</h3><p>Complete Map 2 to unlock</p></div>
+</div><button class="back" onclick="show('home')">BACK</button>
+</div></section>
+<section id="chapter" class="screen"><div class="inner" style="text-align:center;margin:auto"><div class="eyebrow">MAP 01</div><h2>THE BEGINNING</h2><p>This is where Reito's story starts. The first scene will be built here.</p><button onclick="show('maps')">BACK TO MAPS</button></div></section>
+<div id="toast">You have to finish the previous map to unlock this one.</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function openMap(n){if(n===1)show('chapter')}
+function locked(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+</script>
+</body></html>
